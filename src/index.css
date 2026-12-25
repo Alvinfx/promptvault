@@ -1,53 +1,63 @@
 :root {
-  /* Day Mode Colors */
-  --primary: #3B82F6;
-  --secondary: #10B981;
-  --accent: #9333EA;
-  --bg-primary: #F9FAFB;
+  --primary: #2563EB;
+  --primary-light: #DBEAFE;
+  --primary-hover: #1D4ED8;
+  --secondary: #059669;
+  --accent: #7C3AED;
+  --bg-primary: #FAFAFA;
   --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F3F4F6;
   --text-primary: #111827;
-  --text-secondary: #4B5563;
-  --border-color: rgba(59, 130, 246, 0.1);
-  --card-bg: rgba(255, 255, 255, 0.7);
-  --shadow: rgba(59, 130, 246, 0.1);
-  --glow: rgba(59, 130, 246, 0.3);
-  
-  /* Typography */
-  --font-display: 'Clash Display', sans-serif;
+  --text-secondary: #6B7280;
+  --text-tertiary: #9CA3AF;
+  --border-color: #E5E7EB;
+  --border-focus: #2563EB;
+  --card-bg: #FFFFFF;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --font-display: 'Clash Display', system-ui, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 [data-theme="dark"] {
-  /* Night Mode Colors */
-  --primary: #6366F1;
-  --secondary: #06B6D4;
-  --accent: #A855F7;
-  --bg-primary: #0F172A;
-  --bg-secondary: #1E293B;
-  --text-primary: #F8FAFC;
-  --text-secondary: #CBD5E1;
-  --border-color: rgba(99, 102, 241, 0.2);
-  --card-bg: rgba(30, 41, 59, 0.7);
-  --shadow: rgba(0, 0, 0, 0.5);
-  --glow: rgba(99, 102, 241, 0.4);
+  --primary: #818CF8;
+  --primary-light: rgba(129,140,248,0.12);
+  --primary-hover: #6366F1;
+  --secondary: #34D399;
+  --accent: #A78BFA;
+  --bg-primary: #111827;
+  --bg-secondary: #1F2937;
+  --bg-tertiary: #1F2937;
+  --text-primary: #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-tertiary: #6B7280;
+  --border-color: #374151;
+  --border-focus: #818CF8;
+  --card-bg: #1F2937;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.4);
 }
 
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background: var(--bg-primary);
   color: var(--text-primary);
-  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), 
-              color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.6;
 }
 
 code, pre {
@@ -56,26 +66,15 @@ code, pre {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-/* Glassmorphism utility */
-.glass {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 8px 32px var(--shadow);
+a {
+  color: var(--primary);
+  text-decoration: none;
 }
 
-/* Glow effect utility */
-.glow {
-  box-shadow: 0 0 20px var(--glow);
-}
-
-/* Smooth transitions */
-* {
-  transition-property: background-color, border-color, color, fill, stroke, box-shadow;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+a:hover {
+  text-decoration: underline;
 }

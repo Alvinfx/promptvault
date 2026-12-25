@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { categories } from '../data/categories';
 import '../styles/HomePage.css';
 
 export default function HomePage() {
@@ -6,71 +7,75 @@ export default function HomePage() {
     <div className="homepage">
       <header className="hero-section">
         <div className="hero-content">
-          <h1 className="hero-title">Free AI Prompt Generator - PromptCentral</h1>
+          <h1 className="hero-title">AI Prompt Generator</h1>
           <p className="hero-subtitle">
-            Generate professional AI prompts instantly with expert templates for ChatGPT, Claude, Gemini, Midjourney, Grok, and more. Free prompt engineering tool with multiple templates.
+            Type your goal, pick a category and AI model, and get a ready-to-use prompt instantly.
+            Works with ChatGPT, Claude, Gemini, Midjourney, Grok, and 10+ more models.
           </p>
           <div className="hero-actions">
             <Link to="/generator" className="cta-button">
               Start Generating Prompts
             </Link>
           </div>
+          <div className="hero-stats">
+            <div className="stat">
+              <span className="stat-number">{categories.length}</span>
+              <span className="stat-label">Categories</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number">{categories.reduce((a, c) => a + c.subcategories.length, 0)}+</span>
+              <span className="stat-label">Prompt Types</span>
+            </div>
+            <div className="stat">
+              <span className="stat-number">15</span>
+              <span className="stat-label">AI Models</span>
+            </div>
+          </div>
         </div>
       </header>
 
       <section className="features-section">
-        <h2>Why Use Our AI Prompt Generator?</h2>
+        <h2>How It Works</h2>
         <div className="features-grid">
           <div className="feature-card">
             <div className="feature-icon">🎯</div>
-            <h3>Multi-Model Support</h3>
-            <p>Templates optimized for ChatGPT, Claude, Gemini, Grok, Midjourney, and more</p>
+            <h3>Describe Your Goal</h3>
+            <p>Just type what you want — keywords are enough. No forms to fill, no templates to browse.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">⚡</div>
-            <h3>Instant Results</h3>
-            <p>Generate professional prompts in seconds with our intelligent template system</p>
+            <div className="feature-icon">📂</div>
+            <h3>Pick a Category</h3>
+            <p>Choose from {categories.length} categories and {categories.reduce((a, c) => a + c.subcategories.length, 0)}+ subcategories to get the right prompt structure.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">🎨</div>
-            <h3>Diverse Categories</h3>
-            <p>From image generation to business analysis, sales, marketing, and more</p>
+            <div className="feature-icon">🤖</div>
+            <h3>Choose Your AI</h3>
+            <p>Select the AI model you'll use — the prompt is formatted specifically for it.</p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon">📚</div>
-            <h3>Expert Patterns</h3>
-            <p>Built from 16+ AI mastery guides and proven prompt engineering techniques</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-icon">🔧</div>
-            <h3>Customizable</h3>
-            <p>Adjust variables and parameters to fit your specific needs</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-icon">💼</div>
-            <h3>Business Ready</h3>
-            <p>Professional templates for sales, marketing, and enterprise use cases</p>
+            <div className="feature-icon">✏️</div>
+            <h3>Edit and Use</h3>
+            <p>Edit the generated prompt if you want, then copy it or open it directly in your chosen AI.</p>
           </div>
         </div>
       </section>
 
       <section className="categories-section">
-        <h2>Available Categories</h2>
+        <h2>Categories</h2>
         <div className="categories-list">
-          <div className="category-tag">Image Generation</div>
-          <div className="category-tag">Video Creation</div>
-          <div className="category-tag">AI Agents</div>
-          <div className="category-tag">Business Analysis</div>
-          <div className="category-tag">Sales & Marketing</div>
-          <div className="category-tag">Content Creation</div>
-          <div className="category-tag">Code Generation</div>
-          <div className="category-tag">Research & Analysis</div>
+          {categories.map((cat) => (
+            <Link to="/generator" key={cat.id} className="category-tag">
+              <span className="cat-icon">{cat.icon}</span>
+              <span className="cat-name">{cat.name}</span>
+              <span className="cat-count">{cat.subcategories.length}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
       <section className="cta-section">
         <h2>Ready to Create Better Prompts?</h2>
-        <p>Join thousands of users creating professional AI prompts</p>
+        <p>Free, instant, no account required</p>
         <Link to="/generator" className="cta-button-secondary">
           Get Started Now
         </Link>

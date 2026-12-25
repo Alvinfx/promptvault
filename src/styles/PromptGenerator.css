@@ -232,18 +232,18 @@
 .generate-btn {
   flex: 1;
   padding: 0.75rem;
-  background: var(--text-primary);
-  color: var(--bg-primary);
+  background: var(--primary);
+  color: #FFFFFF;
   border: none;
   border-radius: var(--radius-md);
   font-size: 0.95rem;
   font-weight: 550;
   cursor: pointer;
-  transition: opacity 0.15s;
+  transition: background 0.15s;
 }
 
 .generate-btn:hover:not(:disabled) {
-  opacity: 0.8;
+  background: var(--primary-hover);
 }
 
 .generate-btn:active:not(:disabled) {
@@ -407,18 +407,18 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.5rem;
-  background: var(--text-primary);
-  color: var(--bg-primary);
+  background: var(--primary);
+  color: #FFFFFF;
   border: none;
   border-radius: var(--radius-md);
   font-size: 0.9rem;
   font-weight: 550;
   cursor: pointer;
-  transition: opacity 0.15s;
+  transition: background 0.15s;
 }
 
 .open-ai-btn:hover {
-  opacity: 0.8;
+  background: var(--primary-hover);
 }
 
 .btn-icon {

@@ -7,7 +7,7 @@ export default function HomePage() {
     <div className="homepage">
       <header className="hero-section">
         <div className="hero-content">
-          <h1 className="hero-title">AI Prompt Generator</h1>
+          <h1 className="hero-title">Generate Better AI Prompts</h1>
           <p className="hero-subtitle">
             Type your goal, pick a category and AI model, and get a ready-to-use prompt instantly.
             Works with ChatGPT, Claude, Gemini, Midjourney, Grok, and 10+ more models.

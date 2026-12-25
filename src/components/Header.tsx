@@ -3,6 +3,17 @@ import { useTheme } from '../context/ThemeContext';
 import { useState, useEffect } from 'react';
 import '../styles/Header.css';
 
+function LogoMark() {
+  return (
+    <svg className="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+      <rect width="32" height="32" rx="8" fill="currentColor" className="logo-bg"/>
+      <path d="M9 10h14M9 16h10M9 22h7" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"/>
+      <circle cx="23" cy="22" r="4" fill="#A78BFA"/>
+      <path d="M22 22l1 1 2-2.5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
 export default function Header() {
   const location = useLocation();
   const { theme, toggleTheme } = useTheme();
@@ -30,8 +41,11 @@ export default function Header() {
     <header className="app-header">
       <div className="header-container">
         <Link to="/" className="logo">
-          <span className="logo-icon">⚡</span>
-          <span className="logo-text">PromptVault</span>
+          <LogoMark />
+          <span className="logo-text">
+            <span className="logo-prompt">Prompt</span>
+            <span className="logo-vicinity">Vicinity</span>
+          </span>
         </Link>
 
         <nav className="nav-links">

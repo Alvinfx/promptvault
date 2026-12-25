@@ -7,7 +7,8 @@ function LogoMark() {
   return (
     <svg className="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
       <rect width="32" height="32" rx="7" fill="var(--primary)" className="logo-bg"/>
-      <path d="M10 10l6 12 6-12" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M9 11l6 5-6 5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+      <line x1="19" y1="21" x2="24" y2="21" stroke="#fff" strokeWidth="2.4" strokeLinecap="round"/>
     </svg>
   );
 }

@@ -5,11 +5,9 @@ import '../styles/Header.css';
 
 function LogoMark() {
   return (
-    <svg className="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
-      <rect width="32" height="32" rx="8" fill="currentColor" className="logo-bg"/>
-      <path d="M9 10h14M9 16h10M9 22h7" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"/>
-      <circle cx="23" cy="22" r="4" fill="#D97706"/>
-      <path d="M22 22l1 1 2-2.5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+    <svg className="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+      <rect width="32" height="32" rx="7" fill="currentColor" className="logo-bg"/>
+      <path d="M10 10l6 12 6-12" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   );
 }
@@ -42,10 +40,7 @@ export default function Header() {
       <div className="header-container">
         <Link to="/" className="logo">
           <LogoMark />
-          <span className="logo-text">
-            <span className="logo-prompt">Prompt</span>
-            <span className="logo-vicinity">Vicinity</span>
-          </span>
+          <span className="logo-text">PromptVicinity</span>
         </Link>
 
         <nav className="nav-links">
@@ -71,7 +66,7 @@ export default function Header() {
 
         <div className="header-actions">
           <button onClick={toggleTheme} className="theme-toggle" aria-label="Toggle theme">
-            {theme === 'light' ? '🌙' : '☀️'}
+            {theme === 'light' ? '☽' : '☀'}
           </button>
         </div>
       </div>

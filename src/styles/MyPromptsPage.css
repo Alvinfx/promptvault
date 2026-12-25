@@ -160,19 +160,15 @@
 
 .prompt-card {
   background: var(--card-bg);
-  background-image: var(--gradient-card);
   border-radius: var(--radius-lg);
   padding: 1.5rem;
   cursor: pointer;
-  transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
-  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s;
   border: 1px solid var(--border-color);
 }
 
 .prompt-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--primary);
-  transform: translateY(-2px);
+  border-color: var(--text-secondary);
 }
 
 .prompt-card.selected {

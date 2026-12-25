@@ -3,82 +3,85 @@ import { categories } from '../data/categories';
 import '../styles/HomePage.css';
 
 export default function HomePage() {
+  const totalSubcategories = categories.reduce((a, c) => a + c.subcategories.length, 0);
+
   return (
     <div className="homepage">
-      <header className="hero-section">
-        <div className="hero-content">
-          <h1 className="hero-title">Generate Better AI Prompts</h1>
+      <section className="hero-section">
+        <div className="hero-inner">
+          <h1 className="hero-title">
+            Generate better prompts for any AI model
+          </h1>
           <p className="hero-subtitle">
-            Type your goal, pick a category and AI model, and get a ready-to-use prompt instantly.
-            Works with ChatGPT, Claude, Gemini, Midjourney, Grok, and 10+ more models.
+            Describe what you need, pick a category, and get a structured prompt
+            ready for ChatGPT, Claude, Gemini, Midjourney, or any other model.
           </p>
           <div className="hero-actions">
-            <Link to="/generator" className="cta-button">
-              Start Generating Prompts
+            <Link to="/generator" className="btn-primary">
+              Open the generator
             </Link>
           </div>
-          <div className="hero-stats">
-            <div className="stat">
-              <span className="stat-number">{categories.length}</span>
-              <span className="stat-label">Categories</span>
-            </div>
-            <div className="stat">
-              <span className="stat-number">{categories.reduce((a, c) => a + c.subcategories.length, 0)}+</span>
-              <span className="stat-label">Prompt Types</span>
-            </div>
-            <div className="stat">
-              <span className="stat-number">15</span>
-              <span className="stat-label">AI Models</span>
-            </div>
+          <div className="hero-meta">
+            <span>{categories.length} categories</span>
+            <span className="meta-sep">/</span>
+            <span>{totalSubcategories}+ prompt types</span>
+            <span className="meta-sep">/</span>
+            <span>15 AI models</span>
           </div>
         </div>
-      </header>
+      </section>
 
-      <section className="features-section">
-        <h2>How It Works</h2>
-        <div className="features-grid">
-          <div className="feature-card">
-            <div className="feature-icon">🎯</div>
-            <h3>Describe Your Goal</h3>
-            <p>Just type what you want — keywords are enough. No forms to fill, no templates to browse.</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-icon">📂</div>
-            <h3>Pick a Category</h3>
-            <p>Choose from {categories.length} categories and {categories.reduce((a, c) => a + c.subcategories.length, 0)}+ subcategories to get the right prompt structure.</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-icon">🤖</div>
-            <h3>Choose Your AI</h3>
-            <p>Select the AI model you'll use — the prompt is formatted specifically for it.</p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-icon">✏️</div>
-            <h3>Edit and Use</h3>
-            <p>Edit the generated prompt if you want, then copy it or open it directly in your chosen AI.</p>
-          </div>
+      <section className="steps-section">
+        <div className="steps-inner">
+          <h2 className="section-heading">How it works</h2>
+          <ol className="steps-list">
+            <li className="step">
+              <div className="step-number">1</div>
+              <div>
+                <h3>Describe your goal</h3>
+                <p>Type what you want in a few keywords. No forms, no templates to browse.</p>
+              </div>
+            </li>
+            <li className="step">
+              <div className="step-number">2</div>
+              <div>
+                <h3>Pick a category and model</h3>
+                <p>Choose from {categories.length} categories and select the AI you'll use. The prompt is formatted for it.</p>
+              </div>
+            </li>
+            <li className="step">
+              <div className="step-number">3</div>
+              <div>
+                <h3>Edit and use</h3>
+                <p>Refine the generated prompt, then copy it or open it directly in your chosen AI.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
       <section className="categories-section">
-        <h2>Categories</h2>
-        <div className="categories-list">
-          {categories.map((cat) => (
-            <Link to="/generator" key={cat.id} className="category-tag">
-              <span className="cat-icon">{cat.icon}</span>
-              <span className="cat-name">{cat.name}</span>
-              <span className="cat-count">{cat.subcategories.length}</span>
-            </Link>
-          ))}
+        <div className="categories-inner">
+          <h2 className="section-heading">Browse categories</h2>
+          <div className="categories-list">
+            {categories.map((cat) => (
+              <Link to="/generator" key={cat.id} className="category-tag">
+                <span className="cat-icon">{cat.icon}</span>
+                <span className="cat-name">{cat.name}</span>
+                <span className="cat-count">{cat.subcategories.length}</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="cta-section">
-        <h2>Ready to Create Better Prompts?</h2>
-        <p>Free, instant, no account required</p>
-        <Link to="/generator" className="cta-button-secondary">
-          Get Started Now
-        </Link>
+      <section className="bottom-cta">
+        <div className="bottom-cta-inner">
+          <p className="bottom-cta-text">Free, instant, no account needed.</p>
+          <Link to="/generator" className="btn-secondary">
+            Start generating
+          </Link>
+        </div>
       </section>
     </div>
   );

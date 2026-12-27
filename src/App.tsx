@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { structuredData } from './search';
 import pages from './pageMetadata.json';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
@@ -11,6 +12,16 @@ function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/';
+    const schema = document.getElementById('page-schema');
+    const data = structuredData(path);
+    if (!data) schema?.remove();
+    else {
+      const tag = schema ?? document.createElement('script');
+      tag.id = 'page-schema';
+      tag.setAttribute('type', 'application/ld+json');
+      tag.textContent = JSON.stringify(data);
+      if (!schema) document.head.append(tag);
+    }
     if (!Object.hasOwnProperty.call(pages, path)) return;
     const { title, description } = pages[path as keyof typeof pages];
     const url = 'https://promptvicinity.vercel.app' + path;

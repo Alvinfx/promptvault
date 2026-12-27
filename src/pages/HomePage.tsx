@@ -28,7 +28,7 @@ const slides = [
 function useMotion() {
   const ref = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const [visible, setVisible] = useState(false);
   useEffect(() => {

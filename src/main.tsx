@@ -10,7 +10,7 @@ import './index.css';
 
 const queryClient = new QueryClient();
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const app = (
   <React.StrictMode>
     <ThemeProvider>
       <BrowserRouter>
@@ -23,3 +23,14 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ThemeProvider>
   </React.StrictMode>
 );
+
+const root = document.getElementById('root')!;
+// Browser-only preferences and history presets can change the initial markup.
+const useSnapshot = root.hasChildNodes() && !window.history.state?.usr &&
+  localStorage.getItem('theme') !== 'dark' &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (useSnapshot) {
+  ReactDOM.hydrateRoot(root, app);
+} else {
+  ReactDOM.createRoot(root).render(app);
+}

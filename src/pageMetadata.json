@@ -1,11 +1,11 @@
 {
   "/": {
-    "title": "Free AI Prompt Generator for ChatGPT, Claude and Gemini | PromptVicinity",
-    "description": "Explore 120 prompt types for writing, coding, marketing, image generation and more. Create, edit and save prompts for 15 AI tools with PromptVicinity."
+    "title": "Free AI Prompt Generator for ChatGPT, Claude & Gemini | PromptVicinity",
+    "description": "Explore 120 prompt types across 12 categories. Choose a task, describe your goal and create a prompt for ChatGPT, Claude, Gemini or another AI model."
   },
   "/generator": {
-    "title": "AI Prompt Builder for Text, Images, Code and Video | PromptVicinity",
-    "description": "Describe your goal, choose a prompt type and select an AI model. Build a prompt for ChatGPT, Claude, Midjourney or another tool, then edit and copy it."
+    "title": "AI Prompt Builder for Writing, Images, Code & Video | PromptVicinity",
+    "description": "Build a custom prompt for ChatGPT, Midjourney, Cursor or Runway. Set the tone, audience and length, then edit, copy or save your prompt for free."
   },
   "/my-prompts": {
     "title": "My Prompts | PromptVicinity",

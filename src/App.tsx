@@ -1,4 +1,6 @@
-import { Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import pages from './pageMetadata.json';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
@@ -6,6 +8,23 @@ import PromptGenerator from './components/PromptGenerator';
 import MyPromptsPage from './pages/MyPromptsPage';
 
 function App() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const path = pathname.replace(/\/+$/, '') || '/';
+    if (!Object.hasOwnProperty.call(pages, path)) return;
+    const { title, description } = pages[path as keyof typeof pages];
+    const url = 'https://promptvicinity.vercel.app' + path;
+    document.title = title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[name="robots"]')?.setAttribute('content',
+      path === '/my-prompts' ? 'noindex, follow' : 'index, follow');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    for (const [key, value] of Object.entries({ title, description, url })) {
+      document.querySelectorAll(`meta[property="og:${key}"], meta[property="twitter:${key}"]`)
+        .forEach(tag => tag.setAttribute('content', value));
+    }
+  }, [pathname]);
+
   return (
     <div className="App">
       <Header />

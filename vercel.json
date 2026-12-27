@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/generator", "destination": "/generator.html" },
+    { "source": "/my-prompts", "destination": "/my-prompts.html" }
+  ]
+}

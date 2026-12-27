@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://promptcentral-ai.vercel.app/sitemap.xml
+Sitemap: https://promptvicinity.vercel.app/sitemap.xml

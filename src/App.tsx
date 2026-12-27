@@ -3,6 +3,7 @@ import { structuredData } from './search';
 import pages from './pageMetadata.json';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import './App.css';
+import { guides } from './data/generators';
 import Header from './components/Header';
 import HomePage from './pages/HomePage';
 import PromptGenerator from './components/PromptGenerator';
@@ -42,6 +43,9 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/generator" element={<PromptGenerator />} />
+        {Object.entries(guides).map(([path, guide]) => (
+          <Route key={path} path={path} element={<PromptGenerator key={path} guide={guide} />} />
+        ))}
         <Route path="/my-prompts" element={<MyPromptsPage />} />
       </Routes>
     </div>

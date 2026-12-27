@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import GeneratorLinks from '../components/GeneratorLinks';
 import Icon from '../components/Icon';
 import { categories } from '../data/categories';
 import { aiModels } from '../data/aiModels';
@@ -316,6 +317,7 @@ export default function HomePage() {
         <Link className="primary" to="/generator">
           Open generator
         </Link>
+        <GeneratorLinks />
       </section>
     </main>
   );

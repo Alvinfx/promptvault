@@ -1,6 +1,12 @@
 {
   "rewrites": [
     { "source": "/generator", "destination": "/generator.html" },
-    { "source": "/my-prompts", "destination": "/my-prompts.html" }
+    { "source": "/my-prompts", "destination": "/my-prompts.html" },
+    { "source": "/chatgpt-prompt-generator", "destination": "/chatgpt-prompt-generator.html" },
+    { "source": "/claude-prompt-generator", "destination": "/claude-prompt-generator.html" },
+    { "source": "/gemini-prompt-generator", "destination": "/gemini-prompt-generator.html" },
+    { "source": "/ai-image-prompt-generator", "destination": "/ai-image-prompt-generator.html" },
+    { "source": "/ai-coding-prompt-generator", "destination": "/ai-coding-prompt-generator.html" },
+    { "source": "/ai-video-prompt-generator", "destination": "/ai-video-prompt-generator.html" }
   ]
 }

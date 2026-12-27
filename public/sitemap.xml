@@ -2,4 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://promptvicinity.vercel.app/</loc></url>
   <url><loc>https://promptvicinity.vercel.app/generator</loc></url>
+  <url><loc>https://promptvicinity.vercel.app/chatgpt-prompt-generator</loc></url>
+  <url><loc>https://promptvicinity.vercel.app/claude-prompt-generator</loc></url>
+  <url><loc>https://promptvicinity.vercel.app/gemini-prompt-generator</loc></url>
+  <url><loc>https://promptvicinity.vercel.app/ai-image-prompt-generator</loc></url>
+  <url><loc>https://promptvicinity.vercel.app/ai-coding-prompt-generator</loc></url>
+  <url><loc>https://promptvicinity.vercel.app/ai-video-prompt-generator</loc></url>
 </urlset>

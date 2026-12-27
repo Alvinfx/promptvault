@@ -8,7 +8,7 @@ export { structuredData };
 
 // Render the same components as the browser, without wallet or browser storage.
 export function render(path: string) {
-  if (path !== '/' && path !== '/generator') return '';
+  if (path === '/my-prompts') return '';
   return renderToString(
     <ThemeProvider>
       <StaticRouter location={path}>

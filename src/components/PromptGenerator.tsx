@@ -1,4 +1,6 @@
-import {useLocation} from 'react-router-dom';
+import GeneratorLinks from './GeneratorLinks';
+import type { Guide } from '../data/generators';
+import { Link, useLocation } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { categories, getCategoryById } from '../data/categories';
 import { aiModels, getModelById, getModelsByType, AIModel } from '../data/aiModels';
@@ -7,16 +9,18 @@ import { storageService } from '../services/storageService';
 import { trackPromptGenerated, trackPromptSaved } from '../utils/analytics';
 import '../styles/PromptGenerator.css';
 
-export default function PromptGenerator() {
+export default function PromptGenerator({ guide }: { guide?: Guide }) {
   // Homepage links may prefill the same fields a visitor can select manually.
-  const preset = useLocation().state;
+  const location = useLocation();
+  const first = guide?.examples[0];
+  const preset = first ? { category: first[0], type: first[1] } : location.state;
   const initialCategory = getCategoryById(preset?.category);
   const [goal, setGoal] = useState<string>(typeof preset?.goal === 'string' ? preset.goal : '');
   const [selectedCategoryId, setSelectedCategoryId] = useState(initialCategory?.id ?? '');
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>(
     initialCategory?.subcategories.includes(preset?.type) ? preset.type : ''
   );
-  const [selectedModelId, setSelectedModelId] = useState('chatgpt');
+  const [selectedModelId, setSelectedModelId] = useState<string>(guide?.model ?? getModelById(preset?.model)?.id ?? 'chatgpt');
   const [tone, setTone] = useState('');
   const [length, setLength] = useState<'short' | 'medium' | 'detailed'>('medium');
   const [audience, setAudience] = useState('');
@@ -133,8 +137,9 @@ export default function PromptGenerator() {
 
   const handleReset = () => {
     setGoal('');
-    setSelectedCategoryId('');
-    setSelectedSubcategory('');
+    setSelectedCategoryId(first?.[0] ?? '');
+    setSelectedSubcategory(first?.[1] ?? '');
+    if (guide) setSelectedModelId(guide.model);
     setTone('');
     setLength('medium');
     setAudience('');
@@ -163,8 +168,8 @@ export default function PromptGenerator() {
   return (
     <div className="prompt-generator">
       <section className="generator-hero">
-        <h1>Generate Your Prompt</h1>
-        <p className="subtitle">Describe your goal, pick a category and AI model, and get a ready-to-use prompt</p>
+        <h1>{guide ? guide.name + ' Prompt Generator' : 'Generate Your Prompt'}</h1>
+        <p className="subtitle">{guide?.intro ?? 'Describe your goal, pick a category and AI model, and get a ready-to-use prompt'}</p>
       </section>
 
       <div className="generator-container">
@@ -201,7 +206,7 @@ export default function PromptGenerator() {
               className="goal-input"
               value={goal}
               onChange={(e) => setGoal(e.target.value)}
-              placeholder="e.g. Write a cold email to SaaS founders about our analytics tool, create a social media campaign for a fitness app, design a system prompt for a customer support bot..."
+              placeholder={first?.[2] ?? "e.g. Write a cold email to SaaS founders about our analytics tool, create a social media campaign for a fitness app, design a system prompt for a customer support bot..."}
               rows={3}
             />
           </div>
@@ -400,6 +405,21 @@ export default function PromptGenerator() {
                 ))}
             </div>
           </div>
+        )}
+        {guide && (
+          <section className="input-panel generator-guide">
+            <h2>{guide.name} prompt examples</h2>
+            <p>{guide.tip}</p>
+            {guide.examples.map(([category, type, example]) => (
+              <Link key={type} className="guide-example" to="/generator"
+                state={{ category, type, goal: example, model: guide.model }}>
+                <strong>{type}</strong>
+                {example}
+                <span>Edit this example →</span>
+              </Link>
+            ))}
+            <GeneratorLinks current={location.pathname} />
+          </section>
         )}
       </div>
     </div>

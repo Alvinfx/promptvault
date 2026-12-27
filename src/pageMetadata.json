@@ -10,5 +10,29 @@
   "/my-prompts": {
     "title": "My Prompts | PromptVicinity",
     "description": "Find, copy and organize prompts saved in this browser."
+  },
+  "/chatgpt-prompt-generator": {
+    "title": "Free ChatGPT Prompt Generator with Examples | PromptVicinity",
+    "description": "Turn a writing brief into a ChatGPT prompt. Start with the reader, the task and the result you want."
+  },
+  "/claude-prompt-generator": {
+    "title": "Free Claude Prompt Generator with Examples | PromptVicinity",
+    "description": "Build a Claude prompt to review documents, compare proposals or turn interview notes into findings."
+  },
+  "/gemini-prompt-generator": {
+    "title": "Free Gemini Prompt Generator with Examples | PromptVicinity",
+    "description": "Plan a Gemini prompt for a chart, a set of photos or a presentation. Describe the files you’ll attach in Gemini."
+  },
+  "/ai-image-prompt-generator": {
+    "title": "Free AI Image Prompt Generator with Examples | PromptVicinity",
+    "description": "Describe a subject, composition and lighting for Midjourney, DALL-E, Flux or Ideogram."
+  },
+  "/ai-coding-prompt-generator": {
+    "title": "Free AI Coding Prompt Generator with Examples | PromptVicinity",
+    "description": "Write a coding prompt for Cursor or Claude Code with a reproducible problem and a clear test for success."
+  },
+  "/ai-video-prompt-generator": {
+    "title": "Free AI Video Prompt Generator with Examples | PromptVicinity",
+    "description": "Build a video prompt for Runway or Kling. Define your opening frame, camera movement and final shot."
   }
 }

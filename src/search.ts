@@ -1,14 +1,15 @@
+import { guides } from './data/generators';
 import pages from './pageMetadata.json';
 
 const base = 'https://promptvicinity.vercel.app/';
 export function structuredData(path: string) {
-  if (path !== '/' && path !== '/generator') return null;
+  if (!Object.hasOwnProperty.call(pages, path) || path === '/my-prompts') return null;
   const site = { '@type': 'WebSite', '@id': base + '#website', name: 'PromptVicinity', url: base };
-  const page = pages[path];
+  const page = pages[path as keyof typeof pages];
   const entity = path === '/' ? site : {
     '@type': 'WebApplication',
-    name: 'PromptVicinity Prompt Generator',
-    url: base + 'generator',
+    name: guides[path] ? guides[path].name + ' Prompt Generator' : 'PromptVicinity Prompt Generator',
+    url: base + path.slice(1),
     isPartOf: { '@id': site['@id'] },
     applicationCategory: 'ProductivityApplication',
     operatingSystem: 'Web',

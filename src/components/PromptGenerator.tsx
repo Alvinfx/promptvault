@@ -1,3 +1,4 @@
+import {useLocation} from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { categories, getCategoryById } from '../data/categories';
 import { aiModels, getModelById, getModelsByType, AIModel } from '../data/aiModels';
@@ -7,10 +8,14 @@ import { trackPromptGenerated, trackPromptSaved } from '../utils/analytics';
 import '../styles/PromptGenerator.css';
 
 export default function PromptGenerator() {
-  // Input state
-  const [goal, setGoal] = useState('');
-  const [selectedCategoryId, setSelectedCategoryId] = useState('');
-  const [selectedSubcategory, setSelectedSubcategory] = useState('');
+  // Homepage links may prefill the same fields a visitor can select manually.
+  const preset = useLocation().state;
+  const initialCategory = getCategoryById(preset?.category);
+  const [goal, setGoal] = useState<string>(typeof preset?.goal === 'string' ? preset.goal : '');
+  const [selectedCategoryId, setSelectedCategoryId] = useState(initialCategory?.id ?? '');
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>(
+    initialCategory?.subcategories.includes(preset?.type) ? preset.type : ''
+  );
   const [selectedModelId, setSelectedModelId] = useState('chatgpt');
   const [tone, setTone] = useState('');
   const [length, setLength] = useState<'short' | 'medium' | 'detailed'>('medium');
@@ -165,6 +170,27 @@ export default function PromptGenerator() {
       <div className="generator-container">
         {/* ── INPUT PANEL ── */}
         <div className="input-panel">
+          <div className="generator-fields">
+            <label>Category
+              <select value={selectedCategoryId} onChange={e => {
+                setSelectedCategoryId(e.target.value);
+                setSelectedSubcategory('');
+              }}>
+                <option value="">Select a category</option>
+                {categories.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+              </select>
+            </label>
+            <label>Prompt type
+              <select disabled={!selectedCategory} value={selectedSubcategory}
+                onChange={e => setSelectedSubcategory(e.target.value)}>
+                <option value="">{selectedCategory ? 'Default (' + selectedCategory.subcategories[0] + ')' : 'Choose a category first'}</option>
+                {selectedCategory?.subcategories.map(sub => (
+                  <option key={sub} value={sub}>{sub}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
           {/* Goal Input */}
           <div className="input-section goal-section">
             <label htmlFor="goal-input" className="section-label">
@@ -180,64 +206,13 @@ export default function PromptGenerator() {
             />
           </div>
 
-          {/* Category + Subcategory Row */}
-          <div className="input-row">
-            <div className="input-section">
-              <label className="section-label">Category</label>
-              <div className="category-grid">
-                {categories.map((cat) => (
-                  <button
-                    key={cat.id}
-                    className={`category-chip ${selectedCategoryId === cat.id ? 'active' : ''}`}
-                    onClick={() => {
-                      setSelectedCategoryId(cat.id);
-                      setSelectedSubcategory('');
-                    }}
-                    title={cat.description}
-                  >
-                    <span className="chip-icon">{cat.icon}</span>
-                    <span className="chip-label">{cat.name}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Subcategory */}
-          {selectedCategory && (
-            <div className="input-section">
-              <label className="section-label">Subcategory</label>
-              <div className="subcategory-grid">
-                {selectedCategory.subcategories.map((sub) => (
-                  <button
-                    key={sub}
-                    className={`subcategory-chip ${selectedSubcategory === sub ? 'active' : ''}`}
-                    onClick={() => setSelectedSubcategory(sub)}
-                  >
-                    {sub}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Model Selector */}
-          <div className="input-section">
-            <label className="section-label">AI Model</label>
-            <div className="model-grid">
-              {getRelevantModels().map((model) => (
-                <button
-                  key={model.id}
-                  className={`model-chip ${selectedModelId === model.id ? 'active' : ''}`}
-                  onClick={() => setSelectedModelId(model.id)}
-                  title={model.description}
-                >
-                  <span className="chip-icon">{model.icon}</span>
-                  <span className="chip-label">{model.name}</span>
-                </button>
+          <label className="model-field">AI model
+            <select value={selectedModelId} onChange={e => setSelectedModelId(e.target.value)}>
+              {getRelevantModels().map(model => (
+                <option key={model.id} value={model.id}>{model.name}</option>
               ))}
-            </div>
-          </div>
+            </select>
+          </label>
 
           {/* Advanced Options Toggle */}
           <button

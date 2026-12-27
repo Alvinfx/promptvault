@@ -6,7 +6,7 @@ It lets users generate prompts from structured templates, adjust prompt variable
 
 ## Live App
 
-https://promptvault-ai.vercel.app
+https://promptvicinity.vercel.app
 
 ## What It Includes
 

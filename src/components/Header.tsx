@@ -2,13 +2,41 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import { useState, useEffect } from 'react';
 import '../styles/Header.css';
+import Icon from './Icon';
 
 function LogoMark() {
   return (
-    <svg className="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
-      <rect width="32" height="32" rx="7" fill="var(--primary)" className="logo-bg"/>
-      <path d="M9 11l6 5-6 5" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
-      <line x1="19" y1="21" x2="24" y2="21" stroke="#fff" strokeWidth="2.4" strokeLinecap="round"/>
+    <svg
+      className="logo-mark"
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+    >
+      <rect
+        width="32"
+        height="32"
+        rx="7"
+        fill="var(--primary)"
+        className="logo-bg"
+      />
+      <path
+        d="M9 11l6 5-6 5"
+        stroke="#fff"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line
+        x1="19"
+        y1="21"
+        x2="24"
+        y2="21"
+        stroke="#fff"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -31,55 +59,75 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const target =
+      location.hash === '#categories'
+        ? 'categories'
+        : location.hash === '#how'
+          ? 'how'
+          : '';
+    if (target && location.pathname === '/')
+      document.getElementById(target)?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, location.key]);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <>
-    <header className="app-header">
-      <div className="header-container">
-        <Link to="/" className="logo">
-          <LogoMark />
-          <span className="logo-text">PromptVicinity</span>
-        </Link>
-
-        <nav className="nav-links">
-          <Link
-            to="/"
-            className={location.pathname === '/' ? 'nav-link active' : 'nav-link'}
-          >
-            Home
+      <header className="pv pv-header">
+        <div className="wrap row">
+          <Link to="/" className="brand">
+            <LogoMark />
+            PromptVicinity
           </Link>
-          <Link
-            to="/generator"
-            className={location.pathname === '/generator' ? 'nav-link active' : 'nav-link'}
-          >
-            Generator
-          </Link>
-          <Link
-            to="/my-prompts"
-            className={location.pathname === '/my-prompts' ? 'nav-link active' : 'nav-link'}
-          >
-            My Prompts
-          </Link>
-        </nav>
-
-        <div className="header-actions">
-          <button onClick={toggleTheme} className="theme-toggle" aria-label="Toggle theme">
-            {theme === 'light' ? '☽' : '☀'}
-          </button>
+          <nav aria-label="Main">
+            <Link
+              to="/"
+              className={
+                location.pathname === '/' && !location.hash ? 'active' : ''
+              }
+            >
+              Home
+            </Link>
+            <Link
+              to="/generator"
+              className={location.pathname === '/generator' ? 'active' : ''}
+            >
+              Generator
+            </Link>
+            <Link
+              to="/#categories"
+              className={location.hash === '#categories' ? 'active' : ''}
+            >
+              Categories
+            </Link>
+          </nav>
+          <div className="actions">
+            <button
+              onClick={toggleTheme}
+              className="circle"
+              aria-label="Toggle theme"
+            >
+              <Icon name={theme === 'light' ? 'moon' : 'sun'} />
+            </button>
+            <Link className="outline" to="/my-prompts" aria-label="My Prompts">
+              <Icon name="save" />
+              My Prompts
+            </Link>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <button
-      className={`scroll-to-top ${showScrollTop ? 'visible' : ''}`}
-      onClick={scrollToTop}
-      aria-label="Scroll to top"
-    >
-      ↑
-    </button>
+      <button
+        className={`scroll-to-top ${showScrollTop ? 'visible' : ''}`}
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+      >
+        ↑
+      </button>
     </>
   );
 }

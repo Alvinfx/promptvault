@@ -22,7 +22,7 @@ export default function PromptGenerator({ guide }: { guide?: Guide }) {
   );
   const [selectedModelId, setSelectedModelId] = useState<string>(guide?.model ?? getModelById(preset?.model)?.id ?? 'chatgpt');
   const [tone, setTone] = useState('');
-  const [length, setLength] = useState<'short' | 'medium' | 'detailed'>('medium');
+  const [length, setLength] = useState<'short' | 'medium' | 'detailed'>('detailed');
   const [audience, setAudience] = useState('');
   const [extras, setExtras] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -141,7 +141,7 @@ export default function PromptGenerator({ guide }: { guide?: Guide }) {
     setSelectedSubcategory(first?.[1] ?? '');
     if (guide) setSelectedModelId(guide.model);
     setTone('');
-    setLength('medium');
+    setLength('detailed');
     setAudience('');
     setExtras('');
     setShowAdvanced(false);
